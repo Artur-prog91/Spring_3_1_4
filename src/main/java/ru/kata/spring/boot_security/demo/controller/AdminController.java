@@ -1,7 +1,8 @@
-package ru.kata.spring.boot_security.demo.controllers;
+package ru.kata.spring.boot_security.demo.controller;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,10 +31,11 @@ public class AdminController {
     }
 
     @GetMapping
-    public String showListUsers(Model model) {
+    public String showListUsers(@AuthenticationPrincipal User user, Model model) {
+        model.addAttribute("user", user);
         model.addAttribute("users", userService.getUser());
         model.addAttribute("allRoles", roleService.getAllRoles());
-        return "list";
+        return "admin";
     }
 
     @GetMapping("/new")

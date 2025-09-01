@@ -1,4 +1,4 @@
-package ru.kata.spring.boot_security.demo.controllers;
+package ru.kata.spring.boot_security.demo.controller;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -16,11 +16,6 @@ public class UserController {
     public String showUserPage(@AuthenticationPrincipal User user, Model model) {
         model.addAttribute("user", user);
         return "user";
-    }
-
-    @GetMapping("/")
-    public String goToHomePage (){
-        return "redirect:/login";
     }
 }
 

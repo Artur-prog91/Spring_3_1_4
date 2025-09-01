@@ -1,4 +1,4 @@
-package ru.kata.spring.boot_security.demo.configs;
+package ru.kata.spring.boot_security.demo.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
@@ -7,8 +7,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class MvcConfig implements WebMvcConfigurer {
     public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addViewController("/login").setViewName("login"); // Страница логина
-        registry.addViewController("/").setViewName("index"); // Главная страница
-        registry.addViewController("/user").setViewName("user"); // Страница пользователя
+        registry.addViewController("/login").setViewName("login");
+        registry.addRedirectViewController("/", "/login");
+        registry.addViewController("/user").setViewName("user");
     }
 }
