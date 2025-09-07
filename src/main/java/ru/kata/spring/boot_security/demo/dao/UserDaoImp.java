@@ -28,13 +28,13 @@ public class UserDaoImp implements UserDao {
     }
 
     @Override
-    public void saveUser(User user) {
-        entityManager.persist(user);
+    public User saveUser(User user) {
+        return entityManager.merge(user);
     }
 
     @Override
-    public void updateUser(User user) {
-        entityManager.merge(user);
+    public User updateUser(User user) {
+        return entityManager.merge(user);
     }
 
     @Override

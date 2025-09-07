@@ -12,6 +12,8 @@ import ru.kata.spring.boot_security.demo.model.Role;
 import ru.kata.spring.boot_security.demo.model.User;
 
 import javax.transaction.Transactional;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -41,26 +43,34 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public void saveUser(String name, String surname, int age, String email, String password, List<String> roleName) {
-        Set<Role> roles = roleService.getRolesByName(roleName);
-        User user = new User(name, surname, age, email, passwordEncoder.encode(password));
+    public User saveUser(User user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        Set<Role> roles = new HashSet<>();
+        for (Role role : user.getRoles()) {
+            Role roles1 = roleService.getRoleByName(role.getRole());
+            roles.add(roles1);
+        }
         user.setRoles(roles);
-        userDao.saveUser(user);
+        return userDao.saveUser(user);
     }
 
     @Override
-    public void updateUser(Long id, String name, String surname, int age, String email, String password, List<String> roleName) {
-        Set<Role> roles = roleService.getRolesByName(roleName);
+    public User updateUser(Long id, User userDetails) {
         User user = findById(id);
-        user.setName(name);
-        user.setSurname(surname);
-        user.setAge(age);
-        user.setEmail(email);
-        if (password != null && !password.trim().isEmpty()) {
-            user.setPassword(passwordEncoder.encode(password));
+        user.setName(userDetails.getName());
+        user.setSurname(userDetails.getSurname());
+        user.setAge(userDetails.getAge());
+        user.setEmail(userDetails.getEmail());
+        if (userDetails.getPassword() != null && !userDetails.getPassword().trim().isEmpty()) {
+            user.setPassword(passwordEncoder.encode(userDetails.getPassword()));
+        }
+        Set<Role> roles = new HashSet<>();
+        for (Role role : userDetails.getRoles()) {
+            Role roles1 = roleService.getRoleByName(role.getRole());
+            roles.add(roles1);
         }
         user.setRoles(roles);
-        userDao.updateUser(user);
+        return userDao.updateUser(user);
     }
 
     @Override

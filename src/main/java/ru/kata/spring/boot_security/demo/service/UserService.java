@@ -11,9 +11,9 @@ public interface UserService {
 
      List<User> getUser();
 
-     void saveUser(String name, String surname, int age, String email, String password, List<String> roleName);
+     User saveUser(User user);
 
-     void updateUser(Long id, String name, String surname, int age, String email, String password, List<String> roleName);
+     User updateUser(Long id, User userDetails);
 
      void deleteUser(Long id);
 

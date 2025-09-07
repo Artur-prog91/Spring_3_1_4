@@ -10,9 +10,9 @@ public interface UserDao {
 
     List<User> getUser();
 
-    void saveUser(User user);
+    User saveUser(User user);
 
-    void updateUser(User user);
+    User updateUser(User user);
 
     void deleteUser(Long id);
 
